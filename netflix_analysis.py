@@ -1,0 +1,20 @@
+import pandas as pd
+
+df = pd.read_csv("netflix_titles.csv")
+print(df.shape)
+print("Shape of dataset:", df.shape)
+print("\nDataset Info:")
+df.info()
+print("\nStatistical Summary:")
+print(df.describe(include="all"))
+print("\nvalues in each column:")
+print(df.isnull().sum())
+print("\nDuplicate show_id count:")
+print(df.duplicated(subset="show_id").sum())
+df = df.drop_duplicates(subset="show_id")
+df = df.drop(columns=["description"])
+df["country"] = df["country"].fillna("Unknown")
+df["director"] = df["director"].fillna("No Director Listed")
+print("\nvalues after filling:")
+print(df.isnull().sum())
+
